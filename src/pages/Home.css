@@ -15,76 +15,44 @@
     padding: 25px;
     list-style: none;
     display: inline;
-    cursor: pointer;
+}
 
-}
-.social-list ul li a img:hover{
-    color: #9437ec;
-}
-.social-list ul li a img{
+.social-list ul li a img {
     width: 25px;
-    transition: 0.3s ease-in-out;
+    height: 25px;
+    transition: transform 0.3s ease-in-out;
 }
+
+.social-list ul li a:hover img,
+.social-list ul li a:focus-visible img {
+    transform: scale(1.2);
+}
+
 .Container {
     margin-left: 200px;
     padding: 50px;
 }
 
-span {
+/* Scoped to the hero only (this used to be a bare `span` selector that styled every span on the site) */
+.Home .role {
     color: #9437ec;
 }
 
-
 #IT-Image {
     width: 600px;
+    max-width: 100%;
+    height: auto;
     margin-right: 200px;
 }
 
 .header {
-    font-family: ui-rounded;
+    font-family: ui-rounded, sans-serif;
     font-size: 40px;
 }
-@media screen and (max-width:480px) {
-    #IT-Image {
-        max-width: 100%;
-        margin-right: 150px;
-    }
-    .Container {
-        text-align: center;
-        padding: 30px;
-    }
-    
-    
-}
+
 @media screen and (max-width:868px) {
-
-    span,
-    .header,
-    .social-list ul li {
-        margin-top: 100px;
-        color: #fff;
-        font-weight: bold;
-    }
-    .Container {
-        text-align: center;
-        padding: 50px;
-    }
-
-    span {
-        font-size: smaller;
-    }
-
-    .header {
-        font-size: 25px;
-    }
-
-    #IT-Image {
-        margin: 0;
-        position: relative;
-        height: 400px;
-    }
-
     .Home {
+        position: relative;
         margin-top: 0;
         margin-bottom: 0;
         display: flex;
@@ -93,14 +61,54 @@ span {
         flex-direction: column;
     }
 
+    #IT-Image {
+        margin: 0;
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+    }
+
+    /* Dark overlay on top of the image. rgba keeps the text itself fully opaque. */
     .Container {
         position: absolute;
+        top: 0;
+        left: 0;
         z-index: 1;
         width: 100%;
         height: 400px;
         margin-left: 0;
-        background-color: black;
-        opacity: 0.6;
+        padding: 50px;
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    .Home .role,
+    .header {
+        color: #fff;
+        font-weight: bold;
+    }
+
+    .header {
+        margin-top: 60px;
+        font-size: 25px;
+    }
+
+    .Home .role {
+        font-size: smaller;
+    }
+
+    .social-list ul {
+        margin-top: 40px;
+    }
+
+    .social-list ul li {
+        padding: 0 15px;
+    }
+}
+
+@media screen and (max-width:480px) {
+    .Container {
+        padding: 30px;
     }
 }
 
@@ -109,35 +117,39 @@ span {
         margin: 0;
         padding-top: 100px;
     }
+
+    .Container {
+        margin-left: 60px;
+    }
+
     .social-list ul li {
         padding: 0 7px;
     }
-    .social-list ul li img {
-        width: 3px;
-    }
+
     .header {
         font-size: 19px;
     }
 
-    span {
+    .Home .role {
         font-size: smaller;
     }
 
     #IT-Image {
         width: 300px;
-        margin-right: 0;
+        margin-right: 60px;
     }
 }
 
-@media screen and (max-width:1351px) and (min-width:1279px) {
+@media screen and (min-width:1281px) and (max-width:1351px) {
     .social-list ul li {
         padding: 15px;
     }
+
     .header {
         font-size: 21px;
     }
 
-    span {
+    .Home .role {
         font-size: smaller;
     }
 
