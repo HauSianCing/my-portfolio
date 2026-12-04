@@ -6,6 +6,32 @@
     justify-content: space-around;
 }
 
+.headerMe {
+    font-size: 2em;
+}
+
+.paraMe p + p {
+    margin-top: 1em;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 700px;
+    list-style: none;
+    padding: 0 20px;
+}
+
+.skills li {
+    padding: 6px 14px;
+    border: 1px solid #9437ec;
+    border-radius: 20px;
+    color: #9437ec;
+    font-size: 0.95rem;
+}
+
 .aboutMe {
     margin-bottom: 50px;
     padding: 10px;
@@ -15,8 +41,8 @@
 
 .paraMe {
     font-size: 23px;
-    color: #fff;
-    background-color: #c292ee;
+    color: #2d1b3d;
+    background-color: #f3e8fd;
     margin: 30px;
     padding: 50px;
     border: 1px solid #9d9a9a;
@@ -32,14 +58,14 @@
 
     .paraMe {
         font-size: 15px;
-        color: #fff;
-        background-color: #c292ee;
+        color: #2d1b3d;
+        background-color: #f3e8fd;
         margin: 30px;
         padding: 50px;
         border: 1px solid #9d9a9a;
         box-sizing: border-box;
         border-radius: 10px;
-        width: 100%;
+        width: auto;
 
     }
 
