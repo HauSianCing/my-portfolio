@@ -1,3 +1,5 @@
+import { useLang } from "../i18n/LanguageContext";
+import { ROLE } from "../data/profile";
 import "./Home.css";
 
 const SOCIAL_LINKS = [
@@ -7,12 +9,13 @@ const SOCIAL_LINKS = [
 ];
 
 export const Home = () => {
+    const { t, pick } = useLang();
+
     return (
         <div className="Home">
             <div className="Container">
                 <h1 className="header">Hau Sian Cing</h1>
-                {/* TODO: update this title to match your current role */}
-                <p className="role">Web Developer</p>
+                <p className="role">{pick(ROLE)}</p>
                 <div className="social-list">
                     <ul>
                         {SOCIAL_LINKS.map((link) => (
@@ -25,7 +28,7 @@ export const Home = () => {
                     </ul>
                 </div>
             </div>
-            <img src="/IT-image.jpg" id="IT-Image" alt="Illustration of a developer at work" />
+            <img src="/IT-image.jpg" id="IT-Image" alt={t("home.imageAlt")} />
         </div>
     );
 };

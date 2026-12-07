@@ -2,19 +2,23 @@ import { useEffect, useState } from "react";
 import { Link } from "react-scroll";
 import { Home } from "../pages/Home";
 import { About } from "../pages/About";
+import { Experience } from "../pages/Experience";
 import { Projects } from "../pages/Projects";
 import { Contact } from "../pages/Contact";
+import { useLang } from "../i18n/LanguageContext";
 import "../App.css";
 import "./NavBarStyles.css";
 
 const NAV_ITEMS = [
-    { to: "home", label: "Home" },
-    { to: "about", label: "About" },
-    { to: "projects", label: "Projects" },
-    { to: "contactMe", label: "Contact" },
+    { to: "home", label: "nav.home" },
+    { to: "about", label: "nav.about" },
+    { to: "experience", label: "nav.experience" },
+    { to: "projects", label: "nav.projects" },
+    { to: "contactMe", label: "nav.contact" },
 ];
 
 export default function NavBar() {
+    const { t, toggleLang } = useLang();
     const [menuOpen, setMenuOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
 
@@ -39,21 +43,26 @@ export default function NavBar() {
                     {NAV_ITEMS.map((item) => (
                         <li key={item.to}>
                             <Link activeClass="active" smooth spy to={item.to} href={`#${item.to}`} onClick={closeMenu}>
-                                {item.label}
+                                {t(item.label)}
                             </Link>
                         </li>
                     ))}
                     <li className="button">
                         <a href="/HAUSIANCING_CV.pdf" download>
-                            Download CV
+                            {t("nav.cv")}
                         </a>
+                    </li>
+                    <li className="lang-toggle">
+                        <button type="button" onClick={toggleLang} aria-label={t("nav.switchLangLabel")}>
+                            {t("nav.switchLang")}
+                        </button>
                     </li>
                 </ul>
 
                 <button
                     id="mobile"
                     type="button"
-                    aria-label={menuOpen ? "Close menu" : "Open menu"}
+                    aria-label={menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
                     aria-expanded={menuOpen}
                     aria-controls="NavBar"
                     onClick={() => setMenuOpen((open) => !open)}
@@ -71,6 +80,10 @@ export default function NavBar() {
                     <About />
                 </section>
 
+                <section id="experience">
+                    <Experience />
+                </section>
+
                 <section id="projects">
                     <Projects />
                 </section>
@@ -81,7 +94,7 @@ export default function NavBar() {
             </main>
 
             <footer id="footer">
-                © {new Date().getFullYear()} Hau Sian Cing. All rights reserved.
+                © {new Date().getFullYear()} Hau Sian Cing. {t("footer")}
             </footer>
         </>
     );

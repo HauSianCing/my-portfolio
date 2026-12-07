@@ -14,22 +14,40 @@
     margin-top: 1em;
 }
 
+.skillsTitle {
+    margin-top: 10px;
+    font-size: 1.4rem;
+    color: #2d1b3d;
+}
+
+.skillGroups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+    width: 100%;
+    max-width: 820px;
+    margin-top: 24px;
+}
+
+.skillGroupLabel {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #5f5670;
+}
+
 .skills {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    max-width: 700px;
+    gap: 8px;
     list-style: none;
-    padding: 0 20px;
 }
 
 .skills li {
-    padding: 6px 14px;
+    padding: 5px 12px;
     border: 1px solid #9437ec;
     border-radius: 20px;
     color: #9437ec;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
 }
 
 .aboutMe {
@@ -40,7 +58,8 @@
 }
 
 .paraMe {
-    font-size: 23px;
+    font-size: 18px;
+    line-height: 1.7;
     color: #2d1b3d;
     background-color: #f3e8fd;
     margin: 30px;
@@ -69,6 +88,11 @@
 
     }
 
+    .skillGroups {
+        grid-template-columns: 1fr;
+        padding: 0 30px;
+    }
+
     .About {
         padding-top: 50px;
         padding-left: 0;
@@ -86,8 +110,8 @@
     }
 
     .paraMe {
-        font-size: 18px;
-        width: 450px;
+        font-size: 17px;
+        width: 560px;
     }
     .About {
         padding: 100px;

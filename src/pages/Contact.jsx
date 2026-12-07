@@ -4,6 +4,7 @@ import Modal from "@mui/material/Modal";
 import TextField from "@mui/material/TextField";
 import Alert from "@mui/material/Alert";
 import CircularProgress from "@mui/material/CircularProgress";
+import { useLang } from "../i18n/LanguageContext";
 import "./Contact.css";
 
 // EmailJS IDs. The public key is designed to be visible in browser code.
@@ -13,6 +14,7 @@ const EMAILJS_TEMPLATE_ID = "template_rdcewdd";
 const EMAILJS_PUBLIC_KEY = "zW-BHOZgglv8ifbYY";
 
 export const Contact = () => {
+    const { t } = useLang();
     const nameRef = useRef(null);
     const emailRef = useRef(null);
     const messageRef = useRef(null);
@@ -52,7 +54,7 @@ export const Contact = () => {
             setMessageSent(true);
         } catch (err) {
             console.error(err);
-            setError("Sorry, your message couldn't be sent. Please try again, or contact me on LinkedIn.");
+            setError(t("contact.error"));
         } finally {
             setLoading(false);
         }
@@ -64,21 +66,21 @@ export const Contact = () => {
                 {messageSent ? <AlertBox onDone={hideSuccess} /> : null}
             </div>
 
-            <h2 className="contactHeader">Let's Work Together</h2>
+            <h2 className="contactHeader">{t("contact.title")}</h2>
 
             <div style={{ display: "block", padding: 30 }}>
                 <button type="button" className="get-in-touch" onClick={handleOpen}>
-                    Get in Touch
+                    {t("contact.open")}
                 </button>
 
                 <Modal open={open} onClose={handleClose} className="contactModal" aria-labelledby="contact-form-title">
                     <div className="contactBody">
                         <section className="form-class">
-                            <h3 id="contact-form-title" className="contactFormTitle">Send me a message</h3>
+                            <h3 id="contact-form-title" className="contactFormTitle">{t("contact.formTitle")}</h3>
                             <form className="for" onSubmit={handleSubmit}>
-                                <TextField inputRef={nameRef} id="name" name="name" required label="Name" variant="standard" type="text" fullWidth margin="normal" autoComplete="name" />
-                                <TextField inputRef={emailRef} id="email" name="email" required label="Email" variant="standard" type="email" fullWidth margin="normal" autoComplete="email" />
-                                <TextField inputRef={messageRef} id="message" name="message" required label="Message" variant="standard" multiline minRows={4} fullWidth margin="normal" />
+                                <TextField inputRef={nameRef} id="name" name="name" required label={t("contact.name")} variant="standard" type="text" fullWidth margin="normal" autoComplete="name" />
+                                <TextField inputRef={emailRef} id="email" name="email" required label={t("contact.email")} variant="standard" type="email" fullWidth margin="normal" autoComplete="email" />
+                                <TextField inputRef={messageRef} id="message" name="message" required label={t("contact.message")} variant="standard" multiline minRows={4} fullWidth margin="normal" />
 
                                 {error && (
                                     <Alert severity="error" sx={{ mt: 2 }}>
@@ -87,7 +89,7 @@ export const Contact = () => {
                                 )}
 
                                 <button className="send" type="submit" disabled={loading}>
-                                    {loading ? <CircularProgress size={16} color="inherit" /> : "Send"}
+                                    {loading ? <CircularProgress size={16} color="inherit" /> : t("contact.send")}
                                 </button>
                             </form>
                         </section>
@@ -99,6 +101,7 @@ export const Contact = () => {
 };
 
 const AlertBox = ({ onDone }) => {
+    const { t } = useLang();
     const [isVisible, setIsVisible] = useState(true);
 
     useEffect(() => {
@@ -113,7 +116,7 @@ const AlertBox = ({ onDone }) => {
     return (
         <div className={`alert-box ${isVisible ? "" : "fade-out"}`}>
             <Alert severity="success" onClose={onDone}>
-                Your message has been sent. Thank you!
+                {t("contact.sent")}
             </Alert>
         </div>
     );
