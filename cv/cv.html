@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hau Sian Cing - CV</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --teal: #4f7f83;
+    --teal-dark: #2f5558;
+    --teal-light: #e8f0f0;
+    --sand: #efe6dc;
+    --ink: #1f2a2c;
+    --muted: #5d6b6d;
+    --line: #d6e0e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { font-family: "Inter", sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.42; }
+  .page { width: 210mm; height: 297mm; display: grid; grid-template-columns: 66mm 1fr; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+
+  /* Sidebar */
+  aside { background: var(--teal-dark); color: #f3f7f7; padding: 14mm 8mm 12mm 9mm; }
+  .photo { width: 40mm; height: 40mm; border-radius: 50%; overflow: hidden; border: 3px solid rgba(255,255,255,.85); margin: 0 auto 8mm; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  aside h3 { font-size: 8.4pt; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #ffffff; border-bottom: 1px solid rgba(255,255,255,.28); padding-bottom: 1.6mm; margin: 6.5mm 0 3mm; }
+  aside h3:first-of-type { margin-top: 0; }
+  aside p, aside li { font-size: 8.8pt; color: #e3ecec; }
+  aside ul { list-style: none; }
+  .contact li { margin-bottom: 2.2mm; word-break: break-word; }
+  .contact .k { display: block; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: #a9c4c6; }
+  .skill-group { margin-bottom: 3mm; }
+  .skill-group .k { font-size: 7.4pt; letter-spacing: .08em; text-transform: uppercase; color: #a9c4c6; margin-bottom: 1mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+  .chips span { background: rgba(255,255,255,.12); border-radius: 2mm; padding: .5mm 1.8mm; font-size: 8pt; color: #fff; }
+  aside .item { margin-bottom: 2.6mm; }
+  aside .item b { color: #fff; font-weight: 600; display: block; }
+  aside .item small { color: #a9c4c6; font-size: 7.8pt; }
+
+  /* Main */
+  main { padding: 14mm 12mm 12mm 10mm; }
+  header.hero { background: var(--sand); margin: -14mm -12mm 7mm -10mm; padding: 16mm 12mm 9mm 10mm; }
+  .hero h1 { font-size: 27pt; letter-spacing: .06em; font-weight: 800; color: var(--ink); line-height: 1.05; }
+  .hero .role { font-size: 12pt; font-weight: 600; color: var(--teal); margin-top: 2mm; letter-spacing: .02em; }
+  .hero .meta { font-size: 8.8pt; color: var(--muted); margin-top: 1.2mm; }
+  main h2 { font-size: 10pt; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: var(--teal-dark); display: flex; align-items: center; gap: 2.5mm; margin: 5.5mm 0 3mm; }
+  main h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  main h2:first-of-type { margin-top: 0; }
+  .summary p { margin-bottom: 1.8mm; color: #2c393b; }
+
+  .job { position: relative; padding-left: 5mm; margin-bottom: 4mm; break-inside: avoid; }
+  .job::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 2mm; height: 2mm; border-radius: 50%; background: var(--teal); }
+  .job::after { content: ""; position: absolute; left: .9mm; top: 4.4mm; bottom: -4mm; width: .25mm; background: var(--line); }
+  .job:last-child::after { display: none; }
+  .job .top { display: flex; justify-content: space-between; gap: 3mm; align-items: baseline; }
+  .job h4 { font-size: 10pt; font-weight: 700; }
+  .job .date { font-size: 8.2pt; color: var(--teal); font-weight: 600; white-space: nowrap; }
+  .job .sub { font-size: 8.3pt; color: var(--muted); margin: .4mm 0 1.2mm; }
+  .job ul { margin-left: 3.8mm; }
+  .job li { margin-bottom: .5mm; }
+  .tech { margin-top: 1.2mm; display: flex; flex-wrap: wrap; gap: 1.1mm; }
+  .tech span { background: var(--teal-light); color: var(--teal-dark); border-radius: 1.6mm; padding: .3mm 1.6mm; font-size: 7.6pt; font-weight: 500; }
+
+  .employer { background: var(--teal-light); border-left: 1mm solid var(--teal); padding: 2mm 3mm; margin-bottom: 4mm; font-size: 8.8pt; }
+  .employer b { font-weight: 700; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .proj { border: 1px solid var(--line); border-radius: 2mm; padding: 2.6mm 3mm; break-inside: avoid; }
+  .proj b { font-size: 9.4pt; display: block; margin-bottom: .6mm; }
+  .proj p { font-size: 8.4pt; color: #3b4749; }
+  .footer-note { position: absolute; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <aside>
+    <div class="photo"><img src="photo.png" alt=""></div>
+
+    <h3>Contact</h3>
+    <ul class="contact">
+      <li><span class="k">Email</span>margarethsc23@gmail.com</li>
+      <li><span class="k">Portfolio</span>hausiancing.vercel.app</li>
+      <li><span class="k">GitHub</span>github.com/HauSianCing</li>
+      <li><span class="k">LinkedIn</span>linkedin.com/in/margaret-cing-5874ab244</li>
+      <li><span class="k">Location</span>Japan</li>
+    </ul>
+
+    <h3>Skills</h3>
+    <div class="skill-group"><div class="k">Languages</div><div class="chips"><span>Java</span><span>JavaScript</span><span>Python</span><span>C#.NET</span><span>PHP</span><span>SQL</span><span>PowerShell</span><span>Shell / Batch</span></div></div>
+    <div class="skill-group"><div class="k">Frameworks</div><div class="chips"><span>Spring</span><span>AngularJS</span><span>React</span><span>Laravel</span></div></div>
+    <div class="skill-group"><div class="k">Databases</div><div class="chips"><span>PostgreSQL</span><span>MySQL</span><span>Oracle</span><span>SQL Server</span></div></div>
+    <div class="skill-group"><div class="k">Cloud &amp; platforms</div><div class="chips"><span>AWS Glue</span><span>Amazon S3</span><span>SharePoint Online</span><span>Power Automate</span><span>BizForecast</span></div></div>
+    <div class="skill-group"><div class="k">Tools</div><div class="chips"><span>Git</span><span>GitLab</span><span>TortoiseSVN</span><span>Eclipse</span><span>Visual Studio</span><span>ShareGate</span><span>A5:SQL</span></div></div>
+
+    <h3>Certifications</h3>
+    <div class="item"><b>ITPEC Fundamental IT Engineer (FE)</b></div>
+    <div class="item"><b>JLPT N3</b><small>Studying for N2</small></div>
+
+  </aside>
+
+  <main>
+    <header class="hero">
+      <h1>HAU SIAN CING</h1>
+      <div class="role">Software Engineer</div>
+      <div class="meta">Business systems · Cloud migration · Java / Spring · AWS · SharePoint Online</div>
+    </header>
+
+    <h2>Profile</h2>
+    <div class="summary">
+      <p>Software engineer in Japan with 3+ years at an IT services company. Since July 2023 I have worked on 10 client projects for a major Japanese beverage manufacturer, retailers and a government reporting system, across design, development, testing and operations.</p>
+      <p>Experienced with Java (Spring) and AngularJS business systems, warehouse management, a SharePoint Online migration with Power Automate, low-code screens in BizForecast and, most recently, upgrading AWS Glue jobs from 2.0 to 5.1. Started on an offshore team in Myanmar; now working with teams in Japan.</p>
+    </div>
+
+    <h2>Experience</h2>
+    <div class="employer"><b>Software Engineer</b> — IT services company, Japan &nbsp;·&nbsp; Jul 2023 – Present</div>
+
+    <div class="job">
+      <div class="top"><h4>AWS Glue version upgrade</h4><span class="date">Nov 2026</span></div>
+      <div class="sub">Major Japanese beverage manufacturer · Japan · Team of 2 · Operations</div>
+      <ul>
+        <li>Upgraded AWS Glue jobs for three systems from Glue 2.0 to 5.1</li>
+        <li>Ran the upgraded jobs, checked output to Amazon S3 and compared record counts and data before and after</li>
+        <li>Checked operation after the change and investigated issues</li>
+      </ul>
+      <div class="tech"><span>AWS Glue</span><span>Amazon S3</span><span>Oracle</span></div>
+    </div>
+
+    <div class="job">
+      <div class="top"><h4>New screens on BizForecast (low-code)</h4><span class="date">Jul 2026 – Oct 2026</span></div>
+      <div class="sub">Major Japanese beverage manufacturer · Japan · Team of 3 · Design to integration test</div>
+      <ul>
+        <li>Created the project schedule (WBS) and wrote design documents for the new screens</li>
+        <li>Built the screen features, fixed defects</li>
+        <li>Wrote and ran unit and integration test specifications</li>
+      </ul>
+      <div class="tech"><span>BizForecast</span><span>PostgreSQL</span><span>A5:SQL</span><span>TortoiseSVN</span></div>
+    </div>
+
+    <div class="job">
+      <div class="top"><h4>Migration to SharePoint Online</h4><span class="date">Aug 2025 – Jun 2026</span></div>
+      <div class="sub">Major Japanese beverage manufacturer · Japan · Team of 3 · Development to integration test</div>
+      <ul>
+        <li>Migrated data and sites from the on-premises environment with ShareGate</li>
+        <li>Built Power Automate workflows, SharePoint sites and managed lists</li>
+        <li>Wrote screen definitions and unit test specifications; ran unit and integration tests</li>
+        <li>Created and managed the go-live and overall schedules (WBS); supported team effort tracking</li>
+      </ul>
+      <div class="tech"><span>SharePoint Online</span><span>Power Automate</span><span>ShareGate</span><span>PnP PowerShell</span><span>JavaScript</span></div>
+    </div>
+  </main>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <aside>
+    <h3>Languages</h3>
+    <div class="item"><b>English</b><small>Intermediate</small></div>
+    <div class="item"><b>Japanese</b><small>Intermediate (JLPT N3)</small></div>
+
+    <h3>Education</h3>
+    <div class="item"><b>University of Technology (Yatanarpon Cyber City)</b><small>Information Science &amp; Technology · 2016 – 2019</small></div>
+    <h3>Personal projects</h3>
+    <div class="item"><b>Employee Registration System</b><small>PHP · Laravel · MySQL</small></div>
+    <div class="item"><b>Quiz App</b><small>React</small></div>
+    <div class="item"><b>Weather App</b><small>React</small></div>
+    <div class="item"><b>Cing's Kitchen</b><small>Recipe finder</small></div>
+
+    <h3>Currently learning</h3>
+    <div class="item"><b>AI-assisted development</b><small>with Claude</small></div>
+    <div class="item"><b>Japanese</b><small>Preparing for JLPT N2</small></div>
+
+    <h3>Project phases</h3>
+    <p>Requirements & design documents, development, unit & integration testing, code review, release and operations, schedule (WBS) management.</p>
+  </aside>
+
+  <main>
+    <h2>Experience (continued)</h2>
+
+    <div class="job">
+      <div class="top"><h4>Sales promotion management system</h4><span class="date">Jun 2025 – Jul 2025</span></div>
+      <div class="sub">Major Japanese beverage manufacturer · Japan · Team of 3 · Integration test</div>
+      <ul><li>Ran integration tests as a tester</li></ul>
+      <div class="tech"><span>PostgreSQL</span><span>Tera Term</span></div>
+    </div>
+
+    <div class="job">
+      <div class="top"><h4>Warehouse management system maintenance</h4><span class="date">Mar 2025 – May 2025</span></div>
+      <div class="sub">Retail company · Japan · Team of 5 · Development</div>
+      <ul><li>Investigated and fixed bugs as a support member</li></ul>
+      <div class="tech"><span>Java</span><span>AngularJS</span><span>MySQL</span><span>Eclipse</span><span>GitLab</span></div>
+    </div>
+
+    <div class="job">
+      <div class="top"><h4>Screen definitions for a business system</h4><span class="date">Mar 2025 – Apr 2025</span></div>
+      <div class="sub">Japan · Team of 4 · Design</div>
+      <ul><li>Wrote screen definition documents as a support member</li></ul>
+    </div>
+
+    <div class="job">
+      <div class="top"><h4>Government electronic reporting system (energy &amp; emissions)</h4><span class="date">Oct 2024 – Mar 2025</span></div>
+      <div class="sub">Japan · 4 in Japan + 10 in Vietnam · Development to integration test</div>
+      <ul>
+        <li>Implemented features; wrote unit test specifications and ran unit tests</li>
+        <li>Investigated bugs; wrote and ran internal integration tests</li>
+        <li>Reviewed the Vietnam team's code, unit test specifications and results</li>
+      </ul>
+      <div class="tech"><span>Java</span><span>Spring</span><span>JavaScript</span><span>PostgreSQL</span><span>GitLab</span></div>
+    </div>
+
+    <div class="job">
+      <div class="top"><h4>Cloud warehouse management system testing</h4><span class="date">Aug 2024 – Oct 2024</span></div>
+      <div class="sub">Japan · Team of 5 · Integration test</div>
+      <ul><li>Wrote and ran internal integration tests</li></ul>
+      <div class="tech"><span>Java</span><span>HeidiSQL</span><span>Eclipse</span><span>GitLab</span></div>
+    </div>
+
+    <div class="job">
+      <div class="top"><h4>Core warehouse system for retail</h4><span class="date">Jan 2024 – Aug 2024</span></div>
+      <div class="sub">Retail company · Myanmar (offshore) · Team of 11 · Development to integration test</div>
+      <ul>
+        <li>Built new screens and batch jobs; investigated and fixed bugs</li>
+        <li>Wrote and ran unit and integration tests for screens and batches</li>
+      </ul>
+      <div class="tech"><span>Java</span><span>AngularJS</span><span>Python</span><span>MySQL</span><span>GitLab</span></div>
+    </div>
+
+    <div class="job">
+      <div class="top"><h4>In-house systems development &amp; maintenance</h4><span class="date">Jul 2023 – Dec 2023</span></div>
+      <div class="sub">Major Japanese beverage manufacturer · Myanmar (offshore) · Team of 3 · Development to integration test</div>
+      <ul>
+        <li>Investigated and fixed bugs, with unit and integration tests</li>
+        <li>Ran unit tests by launching batch jobs</li>
+      </ul>
+      <div class="tech"><span>Java</span><span>C#.NET</span><span>Shell / Batch</span><span>SQL Server</span><span>Oracle</span><span>MySQL</span><span>PostgreSQL</span></div>
+    </div>
+  </main>
+</section>
+
+</body>
+</html>
