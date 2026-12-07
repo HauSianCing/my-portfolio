@@ -5,7 +5,6 @@ import TextField from "@mui/material/TextField";
 import Alert from "@mui/material/Alert";
 import CircularProgress from "@mui/material/CircularProgress";
 import { useLang } from "../i18n/LanguageContext";
-import { EMAIL } from "../data/profile";
 import "./Contact.css";
 
 // EmailJS IDs. The public key is designed to be visible in browser code.
@@ -73,9 +72,6 @@ export const Contact = () => {
                 <button type="button" className="get-in-touch" onClick={handleOpen}>
                     {t("contact.open")}
                 </button>
-                <p className="email-direct">
-                    {t("contact.orEmail")} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-                </p>
 
                 <Modal open={open} onClose={handleClose} className="contactModal" aria-labelledby="contact-form-title">
                     <div className="contactBody">
