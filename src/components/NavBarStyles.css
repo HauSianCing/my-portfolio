@@ -161,4 +161,42 @@
     #Tag {
         font-size: 19px;
     }
+
+    /* Seven items (five links, CV, language) must fit down to 869px */
+    .Nav {
+        padding: 20px 30px;
+    }
+
+    #NavBar li {
+        padding: 0 9px;
+    }
+
+    #NavBar li a {
+        font-size: 0.95rem;
+    }
+
+    #NavBar li.button a {
+        padding: 8px 14px;
+    }
+
+    #NavBar li:not(.button) a.active::after {
+        left: 9px;
+    }
+}
+/* Language switch (EN / 日本語) */
+#NavBar li.lang-toggle button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 6px 12px;
+    color: #9437ec;
+    background: #fff;
+    border: 1px solid #9437ec;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+#NavBar li.lang-toggle button:hover,
+#NavBar li.lang-toggle button:focus-visible {
+    background: #9437ec;
+    color: #fff;
 }
