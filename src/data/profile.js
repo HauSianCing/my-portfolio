@@ -2,6 +2,8 @@
 // Experience comes from the skill sheet (技術経歴書). Client names are kept generic and
 // internal project codenames are left out, because this site is public.
 
+export const EMAIL = "hausian.cingcing@gmail.com";
+
 export const ROLE = { en: "Software Engineer", ja: "ソフトウェアエンジニア" };
 
 export const EMPLOYER = { en: "IT services company, Japan", ja: "国内IT企業" };

@@ -35,7 +35,7 @@ npm run preview  # serve the production build locally
 
 | What | Where |
 |---|---|
-| Role, bio, skills, work experience (English and Japanese) | `src/data/profile.js` |
+| Email address, role, bio, skills, work experience (English and Japanese) | `src/data/profile.js` |
 | Buttons, headings and other UI text (English and Japanese) | `src/i18n/strings.js` |
 | Social links | `src/pages/Home.jsx` |
 | Projects (title, description, tech, links, screenshot) | `PROJECTS` list in `src/pages/ProjectSlide.jsx` |
