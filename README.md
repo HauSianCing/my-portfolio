@@ -14,7 +14,7 @@ My personal portfolio site: who I am, the projects I've built, and a contact for
 
 ## Tech stack
 
-- React 18 (Create React App)
+- React 18, built with [Vite](https://vite.dev/)
 - [Mantine](https://v6.mantine.dev/) carousel and cards for the projects section
 - [MUI](https://mui.com/) for the contact form and alerts
 - `react-scroll` for smooth scrolling between sections
@@ -24,20 +24,21 @@ My personal portfolio site: who I am, the projects I've built, and a contact for
 
 ```bash
 npm install
-npm start        # http://localhost:3000
-npm run build    # production build in ./build
+npm run dev      # http://localhost:3000
+npm run build    # production build in ./dist
+npm run preview  # serve the production build locally
 ```
 
 ## Editing content
 
 | What | Where |
 |---|---|
-| Name, role, social links | `src/pages/Home.js` |
-| Bio and skills | `src/pages/About.js` |
-| Projects (title, description, tech, links, screenshot) | `PROJECTS` list in `src/pages/ProjectSlide.js` |
+| Name, role, social links | `src/pages/Home.jsx` |
+| Bio and skills | `src/pages/About.jsx` |
+| Projects (title, description, tech, links, screenshot) | `PROJECTS` list in `src/pages/ProjectSlide.jsx` |
 | CV | replace `public/HAUSIANCING_CV.pdf` |
-| Page title and link-preview text | `public/index.html` |
+| Page title and link-preview text | `index.html` |
 
 ## Contact form setup
 
-The EmailJS service ID, template ID and public key are in `src/pages/Contact.js`. The public key is meant to be visible in browser code. In the EmailJS dashboard, restrict allowed origins to the site's domain, and consider turning on reCAPTCHA to block spam.
+The EmailJS service ID, template ID and public key are in `src/pages/Contact.jsx`. The public key is meant to be visible in browser code. In the EmailJS dashboard, restrict allowed origins to the site's domain, and consider turning on reCAPTCHA to block spam.
